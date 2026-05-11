@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="120dp"
+    android:viewportWidth="80"
+    android:viewportHeight="120">
+    <!-- Portada marrón -->
+    <path
+        android:fillColor="#8B4513"
+        android:pathData="M10,10 L70,10 L70,110 L10,110 Z" />
+    <!-- Franja dorada -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M20,25 L60,25 L60,50 L20,50 Z" />
+    <!-- Líneas decorativas -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M20,60 L60,60" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M20,70 L60,70" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M20,80 L60,80" />
+</vector>
+
+

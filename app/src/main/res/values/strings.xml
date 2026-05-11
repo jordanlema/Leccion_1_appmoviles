@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Gestión de Libros</string>
+
+    <!-- Pantalla Inicio -->
+    <string name="app_title">Gestión de Libros</string>
+    <string name="welcome_title">Bienvenido a la App de Libros</string>
+    <string name="welcome_subtitle">Gestiona tu colección de libros favoritos</string>
+    <string name="btn_view_list">Ver Listado de Libros</string>
+    <string name="btn_add_book">Agregar Nuevo Libro</string>
+
+    <!-- Formulario -->
+    <string name="form_title">Agregar Nuevo Libro</string>
+    <string name="label_titulo">Título</string>
+    <string name="label_autor">Autor</string>
+    <string name="label_anio">Año</string>
+    <string name="label_sinopsis">Sinopsis</string>
+    <string name="btn_save">Guardar Libro</string>
+    <string name="btn_back">Volver</string>
+
+    <!-- Listado -->
+    <string name="list_title">Listado de Libros</string>
+    <string name="empty_list">No hay libros registrados</string>
+    <string name="btn_add">Agregar Libro</string>
+    <string name="label_author">Autor:</string>
+    <string name="label_year">Año:</string>
+</resources>

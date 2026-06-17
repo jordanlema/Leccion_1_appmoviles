@@ -1,21 +1,24 @@
 package com.example.myapplication23
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun LibroApp() {
-    // Estado global de la lista de libros
-    val libros = remember { mutableStateListOf<Libro>(*librosIniciales.toTypedArray()) }
+fun LibroApp(libroViewModel: LibroViewModel = viewModel()) {
+    // Colectamos el estado del ViewModel
+    val uiState by libroViewModel.uiState.collectAsStateWithLifecycle()
 
-    // Estado para manejar la navegación
-    val pantallaActual = remember { mutableStateOf("Inicio") }
+    // El estado de navegación se mantiene local como se solicitó
+    val pantallaActual = rememberSaveable { mutableStateOf("Inicio") }
 
-    // Función para agregar un nuevo libro
+    // Función para agregar un libro y navegar
     val agregarLibro: (Libro) -> Unit = { nuevoLibro ->
-        libros.add(nuevoLibro)
+        libroViewModel.agregarLibro(nuevoLibro)
         pantallaActual.value = "Listado"
     }
 
@@ -28,13 +31,12 @@ fun LibroApp() {
         "Formulario" -> LibroForm(
             onLibroGuardado = agregarLibro,
             onNavigateBack = { pantallaActual.value = "Listado" },
-            libros = libros
+            libros = uiState.listaLibros
         )
         "Listado" -> LibroListado(
-            libros = libros,
+            libros = uiState.listaLibros,
             onNavigateToFormulario = { pantallaActual.value = "Formulario" },
             onNavigateToInicio = { pantallaActual.value = "Inicio" }
         )
     }
 }
-

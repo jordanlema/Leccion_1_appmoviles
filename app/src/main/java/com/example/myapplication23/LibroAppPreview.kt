@@ -8,7 +8,11 @@ import com.example.myapplication23.ui.theme.MyApplication23Theme
 @Composable
 fun LibroAppPreview() {
     MyApplication23Theme {
-        LibroApp()
+        LibroListado(
+            libros = librosIniciales,
+            onNavigateToFormulario = {},
+            onNavigateToInicio = {}
+        )
     }
 }
 

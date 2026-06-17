@@ -19,26 +19,25 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibroForm(
-    onLibroGuardado: (Libro) -> Unit,
-    onNavigateBack: () -> Unit,
-    libros: List<Libro>
+    titulo: String,
+    autor: String,
+    anio: String,
+    sinopsis: String,
+    imagenUrl: String,
+    onTituloChange: (String) -> Unit,
+    onAutorChange: (String) -> Unit,
+    onAnioChange: (String) -> Unit,
+    onSinopsisChange: (String) -> Unit,
+    onImagenUrlChange: (String) -> Unit,
+    onLibroGuardado: () -> Unit,
+    onNavigateBack: () -> Unit
 ) {
-    // Estado de los campos del formulario con rememberSaveable para sobrevivir a rotación
-    val titulo = rememberSaveable { mutableStateOf("") }
-    val autor = rememberSaveable { mutableStateOf("") }
-    val anio = rememberSaveable { mutableStateOf("") }
-    val sinopsis = rememberSaveable { mutableStateOf("") }
-    val imagenUrl = rememberSaveable { mutableStateOf("https://covers.openlibrary.org/b/id/7725303-M.jpg") }
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -63,8 +62,8 @@ fun LibroForm(
         ) {
             // Campo Título
             TextField(
-                value = titulo.value,
-                onValueChange = { titulo.value = it },
+                value = titulo,
+                onValueChange = onTituloChange,
                 label = { Text("Título") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
@@ -74,8 +73,8 @@ fun LibroForm(
 
             // Campo Autor
             TextField(
-                value = autor.value,
-                onValueChange = { autor.value = it },
+                value = autor,
+                onValueChange = onAutorChange,
                 label = { Text("Autor") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
@@ -85,8 +84,8 @@ fun LibroForm(
 
             // Campo Año
             TextField(
-                value = anio.value,
-                onValueChange = { anio.value = it },
+                value = anio,
+                onValueChange = onAnioChange,
                 label = { Text("Año") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
@@ -96,8 +95,8 @@ fun LibroForm(
 
             // Campo Sinopsis
             TextField(
-                value = sinopsis.value,
-                onValueChange = { sinopsis.value = it },
+                value = sinopsis,
+                onValueChange = onSinopsisChange,
                 label = { Text("Sinopsis") },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -109,8 +108,8 @@ fun LibroForm(
 
             // Campo URL de Imagen
             TextField(
-                value = imagenUrl.value,
-                onValueChange = { imagenUrl.value = it },
+                value = imagenUrl,
+                onValueChange = onImagenUrlChange,
                 label = { Text("URL de Imagen (opcional)") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
@@ -120,20 +119,7 @@ fun LibroForm(
 
             // Botón Guardar
             Button(
-                onClick = {
-                    if (titulo.value.isNotEmpty() && autor.value.isNotEmpty() &&
-                        anio.value.isNotEmpty() && sinopsis.value.isNotEmpty()) {
-                        val nuevoLibro = Libro(
-                            id = (libros.maxOfOrNull { it.id } ?: 0) + 1,
-                            titulo = titulo.value,
-                            autor = autor.value,
-                            anio = anio.value.toIntOrNull() ?: 2024,
-                            sinopsis = sinopsis.value,
-                            imagenUrl = imagenUrl.value.ifEmpty { "https://covers.openlibrary.org/b/id/7725303-M.jpg" }
-                        )
-                        onLibroGuardado(nuevoLibro)
-                    }
-                },
+                onClick = onLibroGuardado,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp)
@@ -143,4 +129,3 @@ fun LibroForm(
         }
     }
 }
-

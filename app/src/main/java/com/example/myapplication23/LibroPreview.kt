@@ -24,9 +24,18 @@ fun InicioScreenPreview() {
 fun LibroFormPreview() {
     MyApplication23Theme {
         LibroForm(
+            titulo = "",
+            autor = "",
+            anio = "",
+            sinopsis = "",
+            imagenUrl = "https://covers.openlibrary.org/b/id/7725303-M.jpg",
+            onTituloChange = {},
+            onAutorChange = {},
+            onAnioChange = {},
+            onSinopsisChange = {},
+            onImagenUrlChange = {},
             onLibroGuardado = {},
-            onNavigateBack = {},
-            libros = librosIniciales
+            onNavigateBack = {}
         )
     }
 }
@@ -55,4 +64,3 @@ fun LibroItemPreview() {
         )
     }
 }
-
